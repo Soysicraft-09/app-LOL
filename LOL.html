@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Es el League of Legends una droga peligrosa?</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#0f172a;
+      --muted:#6b7280;
+      --bg:#081021;
+      --accent:#2563eb;
+      --accent-soft:#60a5fa;
+      --accent-alt:#9333ea;
+      --card-bg: rgba(15,23,42,0.72);
+      --glass:#0f172ab8;
+      --container-w:1100px;
+    }
+    *,*::before,*::after{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      color:#e2e8f0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 600px at 10% -10%, rgba(59,130,246,.22), transparent 60%),
+        radial-gradient(800px 540px at 110% 0%, rgba(147,51,234,.22), transparent 55%),
+        var(--bg);
+    }
+    .container{ max-width: var(--container-w); }
+    section{ scroll-margin-top: 90px; }
+
+    /* Navbar */
+    .navbar-blur{
+      backdrop-filter: blur(12px);
+      background-color: rgba(8,16,33,.65)!important;
+      border-bottom:1px solid rgba(148,163,184,.25);
+    }
+    .navbar-brand{
+      font-weight:700;
+      letter-spacing:.6px;
+      font-family:'Merriweather', serif;
+      color:#ffffff;
+    }
+    .nav-link{ color:#cbd5f5; font-weight:500; }
+    .nav-link:hover,
+    .nav-link.active{ color:#60a5fa!important; }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      min-height: 60vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      background:
+        linear-gradient(160deg, rgba(8,16,33,.85), rgba(8,16,33,.55)),
+        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    @media (max-width: 1100px){ .hero{ background-attachment: scroll; } }
+    .hero h1{
+      font-family:'Merriweather', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height:1.07;
+      margin-bottom:1rem;
+      text-shadow: 0 6px 28px rgba(0,0,0,.65);
+    }
+    .hero .lead{ color:#c7d8ff; font-size: clamp(1rem, 1.15vw + .9rem, 1.35rem); }
+    .hero-meta{
+      display:flex;
+      gap:1.4rem;
+      justify-content:center;
+      flex-wrap:wrap;
+      font-size:.9rem;
+      color:#93c5fd;
+      text-transform:uppercase;
+      letter-spacing:.12rem;
+    }
+
+    /* Section decorations */
+    .section-heading{
+      font-family:'Merriweather', serif;
+      font-weight:700;
+      color:#e0e7ff;
+      text-align:center;
+      margin-bottom:2rem;
+      letter-spacing:.4px;
+    }
+    .section-heading span{
+      display:inline-block;
+      padding:.25rem .9rem;
+      border-radius:999px;
+      background:linear-gradient(120deg, rgba(96,165,250,.25), rgba(147,51,234,.35));
+      border:1px solid rgba(148,163,184,.3);
+      font-size:.85rem;
+      text-transform:uppercase;
+      letter-spacing:.32rem;
+      color:#cbd5ff;
+    }
+
+    /* Article card */
+    .card-article{
+      backdrop-filter: blur(14px);
+      background: var(--card-bg);
+      border:1px solid rgba(148,163,184,.2);
+      border-radius:22px;
+      padding:2.2rem;
+      box-shadow: 0 24px 55px rgba(15,23,42,.35);
+    }
+    .card-article p{
+      color:#cbd5f5;
+      line-height:1.8;
+      margin-bottom:1.4rem;
+      font-size:1.02rem;
+    }
+    .dropcap:first-letter{
+      float:left;
+      font-size:3.6rem;
+      line-height:.95;
+      margin-right:.55rem;
+      margin-top:.25rem;
+      font-weight:700;
+      color:#60a5fa;
+    }
+
+    .pull-quote{
+      margin:1.8rem 0;
+      padding:1.2rem 1.4rem;
+      border-left:4px solid #60a5fa;
+      background:linear-gradient(120deg, rgba(96,165,250,.16), transparent);
+      border-radius:14px;
+      color:#e2e8f0;
+      font-style:italic;
+    }
+
+    .section-frame{
+      position:relative;
+      padding:3rem 2.6rem;
+      border:2px solid rgba(96,165,250,.4);
+      border-radius:32px;
+      background:rgba(8,13,26,.82);
+      box-shadow:0 30px 70px rgba(8,13,26,.55);
+      overflow:hidden;
+    }
+    .section-frame::before{
+      content:"";
+      position:absolute;
+      inset:20px;
+      border:1px solid rgba(148,163,184,.32);
+      border-radius:26px;
+      opacity:.65;
+    }
+    .section-frame::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(135deg, transparent 54%, rgba(148,163,184,.48) 55%, transparent 56%) top left/90px 90px no-repeat,
+        linear-gradient(-135deg, transparent 54%, rgba(148,163,184,.48) 55%, transparent 56%) top right/90px 90px no-repeat,
+        linear-gradient(45deg, transparent 54%, rgba(148,163,184,.48) 55%, transparent 56%) bottom left/90px 90px no-repeat,
+        linear-gradient(-45deg, transparent 54%, rgba(148,163,184,.48) 55%, transparent 56%) bottom right/90px 90px no-repeat;
+      opacity:.55;
+      pointer-events:none;
+    }
+    .frame-label{
+      display:inline-block;
+      padding:.4rem 1.2rem;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,.42);
+      background:rgba(96,165,250,.18);
+      color:#cbd5ff;
+      font-size:.78rem;
+      letter-spacing:.32rem;
+      text-transform:uppercase;
+      margin-bottom:1.2rem;
+    }
+    .frame-title{
+      font-family:'Merriweather', serif;
+      font-weight:700;
+      font-size:clamp(1.6rem,2.4vw,2.6rem);
+      text-align:center;
+      margin-bottom:2rem;
+      color:#f8fafc;
+    }
+    .frame-body{ position:relative; z-index:1; }
+    .frame-body p{ color:#dbeafe; line-height:1.8; margin-bottom:1.4rem; }
+    .frame-list{
+      padding-left:1.2rem;
+      color:#dbeafe;
+      line-height:1.8;
+      margin-bottom:1.6rem;
+    }
+    .frame-grid-2{
+      display:grid;
+      gap:1.6rem;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      position:relative;
+      z-index:1;
+    }
+    .frame-card{
+      background:rgba(8,13,26,.88);
+      border:1px solid rgba(148,163,184,.28);
+      border-radius:20px;
+      padding:1.9rem;
+      box-shadow:0 24px 50px rgba(15,23,42,.45);
+    }
+    .frame-card img{
+      width:100%;
+      height:190px;
+      object-fit:cover;
+      border-radius:14px;
+      margin-bottom:1.2rem;
+      box-shadow:0 16px 38px rgba(15,23,42,.45);
+    }
+    .frame-card h3{
+      font-size:1.25rem;
+      font-weight:700;
+      margin-bottom:.6rem;
+      color:#f8fafc;
+    }
+    .frame-card p{ color:#cbd5f5; margin:0; }
+    .frame-media-grid{
+      display:grid;
+      gap:1.2rem;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      margin-top:1.6rem;
+    }
+    .frame-media-grid img{
+      width:100%;
+      border-radius:16px;
+      box-shadow:0 20px 48px rgba(15,23,42,.45);
+    }
+
+    /* Footer & Back to top */
+    footer{
+      border-top:1px solid rgba(148,163,184,.25);
+      background:rgba(8,16,33,.8);
+      backdrop-filter:blur(12px);
+    }
+    footer small{ color:#cbd5f5; }
+
+    .backtop{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:1050;
+      opacity:0;
+      transform:translateY(16px);
+      transition:opacity .2s ease, transform .2s ease;
+      border-radius:50%;
+      width:44px;
+      height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg, #2563eb, #9333ea);
+      border:none;
+      color:#fff;
+      box-shadow:0 12px 40px rgba(59,130,246,.35);
+    }
+    .backtop.show{ opacity:1; transform:translateY(0); }
+
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{ transition:none!important; animation:none!important; }
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+
+  <nav id="mainNav" class="navbar navbar-expand-md navbar-dark navbar-blur sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="#">Adicción a videojuegos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navContent" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#what-is">Qué es</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stats">Datos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#causas">Causas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#comparativa">Comparativa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lol-section">LoL</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero" class="hero py-5">
+      <div class="container">
+        <h1>¿Es el League of Legends una droga peligrosa?</h1>
+      </div>
+    </section>
+
+    <section id="what-is" class="py-5">
+      <div class="container">
+        <h2 class="section-heading"><br/>¿Qué es el League of Legends?</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <article class="card-article">
+              <p class="dropcap"><strong>League of Legends</strong> es un MOBA competitivo desarrollado por Riot Games. Combina estrategia, ejecución mecánica y trabajo en equipo en partidas 5 vs 5 donde el objetivo es derribar el nexo enemigo. Con más de 160 campeones, roles definidos y un metajuego que evoluciona cada parche, LoL se ha convertido en uno de los títulos de esports más influyentes del planeta.</p>
+              <p>El ecosistema alrededor del juego incluye clasificatorias, eventos, recompensas cosméticas, streaming y grandes torneos internacionales como Worlds o MSI. Su naturaleza free-to-play y la presencia de amigos o creadores de contenido hacen que la puerta de entrada al juego sea muy amplia.</p>
+              <figure class="figure mt-4">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded-4 shadow" alt="Arena competitiva de eSports" loading="lazy">
+                <figcaption class="figure-caption text-center mt-2">Escena profesional de League of Legends: un motor clave en su popularidad.</figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="py-5">
+      <div class="container">
+        <h2 class="section-heading"><br/>Datos rápidos</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <h4>180M+</h4>
+            <p>Jugadores mensuales globales estimados.</p>
+          </div>
+          <div class="stat">
+            <h4>40%</h4>
+            <p>Adolescentes gamers que reportan dificultad para limitar el tiempo.</p>
+          </div>
+          <div class="stat">
+            <h4>45 min</h4>
+            <p>Duración promedio de una partida clasificatoria tensa.</p>
+          </div>
+          <div class="stat">
+            <h4>4.5/10</h4>
+            <p>Señales de uso problemático autoinformadas por jugadores intensivos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="causas" class="py-5">
+      <div class="container">
+        <h2 class="section-heading"><span>Causas</span><br/>¿Por qué surgen adicciones a videojuegos?</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <article class="card-article">
+              <p>Las adicciones conductuales aparecen cuando un comportamiento promete alivio o placer y se convierte en la vía principal para regular emociones. En videojuegos se combinan:</p>
+              <ul class="mt-3" style="color:#cbd5f5; line-height:1.75;">
+                <li><strong>Recompensas intermitentes:</strong> Drops, subida de rango y victorias impredecibles liberan dopamina.</li>
+                <li><strong>Escape emocional:</strong> Muchas personas juegan para olvidar estrés o frustración.</li>
+                <li><strong>Factores sociales:</strong> Presión de amigos y comunidad, sensación de pertenencia.</li>
+                <li><strong>Diseño orientado a engagement:</strong> Misiones diarias, eventos, progresión infinita.</li>
+              </ul>
+              <blockquote class="pull-quote">
+                “La interacción entre vulnerabilidad personal y diseño pensado para retener jugadores es el núcleo del problema.”
+              </blockquote>
+              <p>Cuando se pierde control (no respetar límites, descuidar responsabilidades, irritarse al no jugar) hablamos de uso problemático. La clave es detectar la disfunción y pedir apoyo profesional si el juego desplaza la vida cotidiana.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparativa" class="py-5">
+      <div class="container">
+        <h2 class="section-heading"><br/>Videojuegos vs sustancias</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="compare-card">
+              <img src="c:\Users\sicra\Downloads\drogas.jpg" alt="Suministros médicos y pastillas" class="img-fluid">
+              <h4>Adicción a drogas</h4>
+              <p>Implica efectos farmacológicos directos: tolerancia, dependencia física y síndrome de abstinencia. Riesgos médicos severos, sobredosis y daños orgánicos. Requiere abordaje médico integral, posible medicación y apoyo psicosocial prolongado.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="compare-card">
+              <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80" alt="Jugador profesional de esports" class="img-fluid">
+              <h4>Adicción a videojuegos</h4>
+              <p>No hay sustancias externas, pero sí refuerzos conductuales intensos. El daño se ve en sueño, productividad, relaciones y salud mental. El tratamiento se centra en terapia cognitivo-conductual, establecer límites y recuperar actividades alternativas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lol-section" class="py-5">
+      <div class="container">
+        <h2 class="section-heading"><br/>¿Qué hace al LoL tan absorbente?</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="reason-box">
+              <ul>
+                <li><strong>Clasificatorias competitivas:</strong> la ansiedad por subir rango induce sesiones largas (“solo una más”).</li>
+                <li><strong>Partidas costosas:</strong> 30-45 minutos por partida generan compromiso; perder tiempo motiva a “recuperar”.</li>
+                <li><strong>Recompensas estéticas:</strong> skins, eventos y pase de batalla refuerzan la permanencia.</li>
+                <li><strong>Responsabilidad social:</strong> abandonar afecta al equipo; hay miedo a decepcionar.</li>
+                <li><strong>Actualizaciones constantes:</strong> parches cada dos semanas mantienen novedad y estudio continuo.</li>
+                <li><strong>Influencers y esports:</strong> ver streamers o torneos alimenta el deseo de seguir jugando.</li>
+                <li><strong>Flow y foco intenso:</strong> la mezcla de estrategia y reflejos hace que el tiempo pase volando.</li>
+                <li><strong>Metajuego cambiante:</strong> cada parche altera composiciones óptimas, obligando a practicar y estudiar más.</li>
+                <li><strong>Progresión infinita:</strong> maestrías de campeones, misiones y recompensas por login crean metas diarias.</li>
+                <li><strong>Economía social:</strong> skins de prestigio y cromas exclusivos generan estatus dentro de la comunidad.</li>
+              </ul>
+              <p class="mt-3">Junto con estos factores, muchos jugadores usan LoL como espacio para socializar con amigos a distancia. Las sesiones se vuelven reuniones habituales, lo que dificulta interrumpir la rutina.</p>
+              <p>Cuando se detecta que el juego desplaza tareas importantes, conviene definir un número fijo de partidas al día, programar descansos fuera del ordenador y comunicarlo al equipo para evitar presiones innecesarias.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <button id="backTop" class="backtop" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('backTop');
+      const onScroll = () => {
+        if (window.scrollY > 220) btn.classList.add('show');
+        else btn.classList.remove('show');
+      };
+      window.addEventListener('scroll', onScroll, { passive:true });
+      btn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
